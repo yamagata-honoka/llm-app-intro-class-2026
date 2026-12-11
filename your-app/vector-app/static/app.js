@@ -5,6 +5,9 @@ const button = document.getElementById('send-button');
 const statusText = document.getElementById('status');
 const answerArea = document.getElementById('answer');
 const sourcesList = document.getElementById('sources');
+const copyButton = document.getElementById('copy-button');
+const copyStatus = document.getElementById('copy-status');
+
 
 // LLMに渡した資料を一覧で表示する。
 function showSources(sources) {
@@ -75,3 +78,19 @@ async function askQuestion(event) {
 }
 
 form.addEventListener('submit', askQuestion);
+
+
+// 「回答をコピー」ボタンを押したときの処理。
+async function copyAnswer() {
+  try {
+    // 回答欄に表示されている文章をコピーする。
+    await navigator.clipboard.writeText(answerArea.textContent);
+
+    copyStatus.textContent = '回答をコピーしました。';
+  } catch (error) {
+    copyStatus.textContent = 'コピーできませんでした。';
+  }
+}
+
+// コピーするボタンにクリック処理を登録する。
+copyButton.addEventListener('click', copyAnswer);
