@@ -26,17 +26,18 @@
   <section>
     <h2>回答</h2>
     <div id="answer">質問すると、ここに回答が表示されます。</div>
+
+    <button id="copy-button" type="button" disabled>
+      回答をコピー
+    </button>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+
   </section>
 
   <section>
     <h2>LLMに渡した資料</h2>
     <p>回答に付いた資料IDと本文を見比べてください。類似度が高くても、回答が正しいとは限りません。</p>
     <ul id="sources"></ul>
-
-    <button id="copy-button" type="button" disabled>
-      回答をコピー
-    </button>
-    <p id="copy-status" role="status" aria-live="polite"></p>
   </section>
 
   <footer>教材用・1問ずつ回答します。個人情報や秘密情報を入力しないでください。</footer>

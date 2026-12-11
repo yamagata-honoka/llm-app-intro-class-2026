@@ -1,4 +1,5 @@
 // 画面の部品を、HTMLのidで取り出しておく。
+console.log('app.js読み込みOK');
 const form = document.getElementById('question-form');
 const questionInput = document.getElementById('question');
 const button = document.getElementById('send-button');
@@ -47,6 +48,8 @@ async function askQuestion(event) {
   statusText.textContent = '調べています…';
   answerArea.textContent = '';
   showSources([]);
+  copyButton.disabled = true;
+  copyStatus.textContent = '';
 
   try {
     // サーバーに質問を送る。
@@ -69,6 +72,8 @@ async function askQuestion(event) {
     // textContentを使い、LLMの出力をHTMLとして実行しない。
     answerArea.textContent = data.answer;
     showSources(data.sources);
+    copyButton.disabled = false;
+    console.log('コピー可能:', copyButton.disabled);
     statusText.textContent = '完了（入力' + data.input_tokens + 'トークン・出力' + data.output_tokens + 'トークン）';
   } catch (error) {
     statusText.textContent = error.message;
