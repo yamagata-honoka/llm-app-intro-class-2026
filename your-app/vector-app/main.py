@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from openai import APIError, APITimeoutError, RateLimitError
 from search import search_documents
 from llm import embed_texts, ask_with_documents
+from typing import Literal
 
 # ===== 設定 =====
 # APIキーはここに書かず、ターミナルの環境変数 OPENAI_API_KEY で渡す。
@@ -76,13 +77,16 @@ documents = load_documents(DATABASE, EMBEDDING_MODEL)
 app = FastAPI(title='ベクトル検索アプリ')
 
 
-class Question(BaseModel):
-    """画面から送られてくるデータの形。"""
-    question: str = Field(min_length=1, max_length=500)
+class Message(BaseModel):
+    role: Literal['user', 'assistant']
+    content: str = Field(min_length=1, max_length=3000)
 
+
+class ChatRequest(BaseModel):
+    history: list[Message] = Field(min_length=1)
 
 @app.post('/api/ask')
-def ask(request: Question):
+def ask(request: ChatRequest):
     question = request.question.strip()
     if question == '':
         raise HTTPException(status_code=422, detail='質問を入力してください。')
