@@ -76,6 +76,12 @@ def read_all_slides(data_dir):
         for lines in slides:
             slide_number += 1  # Marpの画面のページ番号と同じ、1から数えた番号
             heading, body = read_slide(lines)
+
+                        # 参考資料の一覧は、ベクトル検索の対象にしない。
+            if heading == '参考にした公的資料':
+                continue
+
+
             if body == '':
                 continue  # 本文が無いスライドは資料にしない
             if len(body) > MAX_BODY_LENGTH:
